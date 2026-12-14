@@ -1,11 +1,14 @@
 const express = require('express');
 const swaggerUI = require('swagger-ui-express');
+const fs = require('fs');
 const path = require('path');
-const YAML = require('yamljs');
+const YAML = require('yaml');
 const userRouter = require('./resources/users/user.router');
 
 const app = express();
-const swaggerDocument = YAML.load(path.join(__dirname, '../doc/api.yaml'));
+const swaggerDocument = YAML.parse(
+  fs.readFileSync(path.join(__dirname, '../doc/api.yaml'), 'utf8')
+);
 
 app.use(express.json());
 
